@@ -12,6 +12,16 @@
 <meta property="og:locale" content="vi_VN">
 <meta name="theme-color" content="#15111c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315111c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='18' font-weight='700' fill='%23F5C510'%3EA%3C/text%3E%3C/svg%3E">
+
+<!-- Google Ads — gtag.js (conversion ID: AW-660703835) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-660703835"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-660703835');
+</script>
+
 <title>Aurelius IELTS — Lộ trình IELTS bài bản, đo đếm, kết quả rõ ràng</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2671,8 +2681,27 @@ body {
       leadForm.querySelector('button[type=submit]').textContent = '✓ Đã gửi — Aurelius sẽ liên hệ trong 24h';
       leadForm.querySelectorAll('input, select, textarea').forEach(function(el) { el.disabled = true; });
 
-      // GA event hook (uncomment when GA installed)
-      // if (window.gtag) gtag('event', 'lead_submit', { band_target: data.band_target });
+      // ── Google Ads conversion tracking ──
+      // Conversion ID: AW-660703835
+      // Để tracking thật sự hoạt động, anh cần TẠO conversion action trong Google Ads:
+      //   1. Google Ads → Tools → Conversions → New conversion action → Website
+      //   2. Category: "Submit lead form"
+      //   3. Sau khi tạo, Google Ads cấp 1 label dạng "abc1DEFghi2JK"
+      //   4. Thay 'CONVERSION_LABEL_HERE' bên dưới bằng label đó
+      //   5. Final string: 'AW-660703835/abc1DEFghi2JK'
+      if (window.gtag) {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-660703835/CONVERSION_LABEL_HERE',
+          'value': 1.0,
+          'currency': 'VND',
+          'transaction_id': 'lead_' + Date.now()
+        });
+        // GA4 generic event (works without conversion label)
+        gtag('event', 'lead_submit', {
+          band_target: data.band_target,
+          deadline: data.deadline || 'unset'
+        });
+      }
     });
   }
 })();
