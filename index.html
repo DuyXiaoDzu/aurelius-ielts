@@ -2682,21 +2682,15 @@ body {
       leadForm.querySelectorAll('input, select, textarea').forEach(function(el) { el.disabled = true; });
 
       // ── Google Ads conversion tracking ──
-      // Conversion ID: AW-660703835
-      // Để tracking thật sự hoạt động, anh cần TẠO conversion action trong Google Ads:
-      //   1. Google Ads → Tools → Conversions → New conversion action → Website
-      //   2. Category: "Submit lead form"
-      //   3. Sau khi tạo, Google Ads cấp 1 label dạng "abc1DEFghi2JK"
-      //   4. Thay 'CONVERSION_LABEL_HERE' bên dưới bằng label đó
-      //   5. Final string: 'AW-660703835/abc1DEFghi2JK'
+      // Conversion: Lead Form Submit (AW-660703835/yNf7CK6ij6McENuUhrsC)
       if (window.gtag) {
         gtag('event', 'conversion', {
-          'send_to': 'AW-660703835/CONVERSION_LABEL_HERE',
+          'send_to': 'AW-660703835/yNf7CK6ij6McENuUhrsC',
           'value': 1.0,
           'currency': 'VND',
           'transaction_id': 'lead_' + Date.now()
         });
-        // GA4 generic event (works without conversion label)
+        // Generic event for GA4 / debugging (carries lead context)
         gtag('event', 'lead_submit', {
           band_target: data.band_target,
           deadline: data.deadline || 'unset'
