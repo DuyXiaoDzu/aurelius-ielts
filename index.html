@@ -1,0 +1,2682 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Aurelius IELTS — Lộ trình IELTS bài bản, đo đếm, có kết quả rõ ràng. Đăng ký kiểm tra năng lực miễn phí, nhận lộ trình cá nhân hóa hôm nay.">
+<meta name="keywords" content="IELTS, luyện IELTS, lộ trình IELTS, IELTS 7.0, IELTS 8.0, học IELTS, Aurelius IELTS">
+<meta name="author" content="Aurelius IELTS">
+<meta property="og:title" content="Aurelius IELTS — Lộ trình IELTS bài bản, đo đếm">
+<meta property="og:description" content="Học có phương pháp. Luyện đúng điểm yếu. Thi tự tin. Đăng ký kiểm tra năng lực miễn phí.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#15111c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315111c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='18' font-weight='700' fill='%23F5C510'%3EA%3C/text%3E%3C/svg%3E">
+<title>Aurelius IELTS — Lộ trình IELTS bài bản, đo đếm, kết quả rõ ràng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Background Symphony Preview — Standalone demo (no React)
+   Demonstrates 4 of 18 sections + transitions + interactions
+   Movements I → II → VII
+   ───────────────────────────────────────────────────────────── */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  color: rgba(255,255,255,0.92);
+  background: #07091f;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+:root {
+  /* Warm-dark family — gallery-purple undertone, NEVER pure black */
+  --cb-dark-warm: #15111c;          /* +5% lift from old #0d0a0e, more violet/warm */
+  --cb-dark-mid:  #1a1422;
+  --cb-deepest:   #0c0a12;          /* Footer — still warm, not pure */
+  --cb-cream:     #F9F8F4;
+  --cb-cream-aged:#F4F1E8;
+  --cb-cream-old: #EFEAE0;
+  --cb-navy:      #17217A;
+  --cb-red:       #B12026;
+  --cb-gold:      #F5C510;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* GLOBAL CURSOR HEAT MAP — updated by JS */
+  --cursor-x: 0.5;
+  --cursor-y: 0.5;
+  --scroll-progress: 0;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+
+/* Top navigation — fixed glass header */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 999;
+  padding: 14px 24px;
+  background: rgba(21, 17, 28, 0.72);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid rgba(245,197,16,0.12);
+  display: flex; gap: 32px; align-items: center;
+  color: rgba(255,255,255,0.78);
+  transition: padding 220ms var(--ease-out);
+}
+.nav-brand {
+  display: flex; align-items: baseline; gap: 6px;
+  text-decoration: none;
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.04em;
+}
+.nav-brand-mark {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  background: linear-gradient(135deg, #F5C510, #fff8c0 50%, #d4a608);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -0.01em;
+}
+.nav-brand-name {
+  font-size: 16px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.92);
+}
+.nav-brand-sub {
+  font-size: 10px; letter-spacing: 0.22em; font-weight: 600;
+  color: rgba(245,197,16,0.62);
+  text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 24px; margin-left: auto; }
+.nav-links a {
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 220ms var(--ease-out);
+}
+.nav-links a:hover { color: var(--cb-gold); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  background: var(--cb-red);
+  color: white !important;
+  border-radius: 100px;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  box-shadow: 0 8px 20px -6px rgba(177,32,38,0.45);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -6px rgba(177,32,38,0.6);
+  color: white !important;
+}
+@media (max-width: 720px) {
+  .nav { padding: 12px 16px; gap: 12px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  .nav-brand-sub { display: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §1.1 — HERO A — Editorial Painterly (warm dark + Rembrandt orbs)
+   ════════════════════════════════════════════════════════════════ */
+.s-hero {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 25%, var(--cb-dark-mid) 0%, var(--cb-dark-warm) 70%),
+    var(--cb-dark-warm);
+  overflow: hidden;
+  isolation: isolate;
+  padding: 120px 0 80px;
+  display: flex; align-items: center;
+}
+/* SEAMLESS OUT — bottom 200px gradient bleeds into Manifesto (same color but with subtle warm vignette continuity) */
+.s-hero > .seam-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 240px;
+  z-index: 6; pointer-events: none;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(21,17,28,0.0) 30%,
+    rgba(21,17,28,0.6) 70%,
+    var(--cb-dark-warm) 100%);
+}
+
+/* Layer 2: Noise */
+.s-hero::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+
+/* Vignette */
+.s-hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse at 30% 35%, transparent 40%, rgba(0,0,0,0.36) 100%);
+  pointer-events: none;
+}
+
+/* Orbs — Rembrandt single source */
+.orb {
+  position: absolute; pointer-events: none; z-index: 0;
+  filter: blur(40px);
+  will-change: transform;
+}
+.orb--red {
+  top: -10%; left: -8%;
+  width: 65vw; height: 72vh;
+  background: radial-gradient(ellipse 70% 60% at 30% 30%,
+    rgba(177,32,38,0.68) 0%,
+    rgba(177,32,38,0.42) 18%,
+    rgba(177,32,38,0.16) 42%,
+    transparent 68%);
+  animation: orb-breathe-r 12s ease-in-out infinite;
+}
+.orb--navy {
+  top: 20%; right: -15%;
+  width: 68vw; height: 62vh;
+  background: radial-gradient(ellipse 80% 70% at 70% 50%,
+    rgba(23,33,122,0.42) 0%,
+    rgba(23,33,122,0.22) 35%,
+    transparent 70%);
+  animation: orb-breathe-n 16s ease-in-out infinite 4s;
+}
+.orb--gold-rim {
+  bottom: -5%; right: 25%;
+  width: 38vw; height: 38vh;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(245,197,16,0.24) 0%,
+    rgba(245,197,16,0.10) 30%,
+    transparent 65%);
+}
+@keyframes orb-breathe-r { 0%,100% { opacity: 0.85; } 50% { opacity: 1; } }
+@keyframes orb-breathe-n { 0%,100% { opacity: 0.75; } 50% { opacity: 0.95; } }
+
+/* Stars: 8 dots, 1 gold — anti-grid hand-scattered */
+.stars {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.65), transparent),
+    radial-gradient(1px 1px at 32% 58%, rgba(255,255,255,0.38), transparent),
+    radial-gradient(1.5px 1.5px at 54% 30%, rgba(255,255,255,0.50), transparent),
+    radial-gradient(1px 1px at 68% 78%, rgba(255,255,255,0.32), transparent),
+    radial-gradient(1.5px 1.5px at 84% 14%, rgba(255,255,255,0.44), transparent),
+    radial-gradient(1px 1px at 22% 88%, rgba(255,255,255,0.28), transparent),
+    radial-gradient(1px 1px at 91% 48%, rgba(255,255,255,0.40), transparent),
+    radial-gradient(2px 2px at 44% 70%, rgba(245,197,16,0.40), transparent);
+  opacity: calc(1 - var(--scroll-progress) * 1.5);
+  transition: opacity 200ms linear;
+}
+
+/* Warm beam top-left — single light source signature */
+.beam {
+  position: absolute; top: 0; left: 0;
+  width: 60%; height: 68%; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 10% 18%,
+    rgba(177,32,38,0.07) 0%,
+    transparent 78%);
+}
+
+/* Hero content */
+.hero-grid {
+  position: relative; z-index: 5;
+  display: grid;
+  grid-template-columns: 1.618fr 1fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+}
+@media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; gap: 60px; } }
+.hero-content {
+  max-width: 880px;
+}
+
+/* Score card — tilted, painterly Rembrandt shadow */
+.hero-card-wrap {
+  position: relative;
+  perspective: 1000px;
+}
+.hero-card {
+  position: relative;
+  background: rgba(20, 22, 56, 0.72);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 28px 24px 24px;
+  transform: rotate(-3deg);
+  box-shadow:
+    -2px 4px 0 rgba(0,0,0,0.05),
+    24px 32px 60px -16px rgba(0,0,0,0.5),
+    48px 64px 120px -24px rgba(177,32,38,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: transform 480ms var(--ease-out), box-shadow 480ms var(--ease-out);
+  will-change: transform;
+}
+.hero-card:hover {
+  transform: rotate(-1deg) translateY(-4px);
+}
+.hero-card-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.hero-card-overall {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-bottom: 20px;
+}
+.hero-card-band {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 80px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  background: linear-gradient(135deg, #F5C510, #fff8c0 50%, #d4a608);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-card-band-lbl {
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+}
+.hero-card-skills {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.hero-card-skill {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.hero-card-skill-bar-wrap {
+  height: 56px; width: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 100px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-card-skill-bar {
+  width: 100%;
+  background: linear-gradient(to top, var(--cb-navy), #4a5fd4);
+  border-radius: 100px;
+  transition: height 720ms var(--ease-out);
+}
+.hero-card-skill-val {
+  font-size: 13px; font-weight: 700;
+  color: rgba(255,255,255,0.88);
+}
+.hero-card-skill-key {
+  font-size: 9px; letter-spacing: 0.16em;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+}
+.hero-card-name {
+  font-size: 13px; font-weight: 700;
+  color: rgba(255,255,255,0.78);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 14px;
+}
+
+/* Floating glass badges around card */
+.hero-badge {
+  position: absolute; z-index: 8;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: rgba(20, 22, 56, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.10),
+    0 12px 28px -8px rgba(0,0,0,0.45);
+  font-size: 12px;
+  white-space: nowrap;
+  will-change: transform;
+}
+.hero-badge-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px; font-weight: 800;
+  letter-spacing: -0.04em; line-height: 1;
+  background: linear-gradient(135deg, #F5C510, #fff8c0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-badge-ttl {
+  font-size: 11px; font-weight: 700;
+  color: rgba(255,255,255,0.92);
+  line-height: 1.1;
+}
+.hero-badge-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.04em;
+}
+.hero-badge-ico {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.hero-badge-ico--navy { background: rgba(23,33,122,0.6); color: rgba(255,255,255,0.9); }
+.hero-badge-ico--red  { background: rgba(177,32,38,0.6); color: rgba(255,255,255,0.95); }
+
+.hero-badge--band  {
+  top: -16px; right: -20px;
+  transform: rotate(2deg);
+  animation: badge-float-1 5s ease-in-out infinite;
+}
+.hero-badge--idp   {
+  bottom: -14px; left: -28px;
+  transform: rotate(-1.5deg);
+  animation: badge-float-2 7s ease-in-out infinite 1.7s;
+}
+.hero-badge--loc   {
+  top: 50%; left: -36px;
+  transform: translateY(-50%) rotate(-2deg);
+  animation: badge-float-3 6s ease-in-out infinite 3.2s;
+}
+@keyframes badge-float-1 {
+  0%,100% { transform: rotate(2deg) translateY(0); }
+  50%     { transform: rotate(3deg) translateY(-10px); }
+}
+@keyframes badge-float-2 {
+  0%,100% { transform: rotate(-1.5deg) translateY(0); }
+  50%     { transform: rotate(-0.5deg) translateY(-8px); }
+}
+@keyframes badge-float-3 {
+  0%,100% { transform: translateY(-50%) rotate(-2deg); }
+  50%     { transform: translateY(calc(-50% - 6px)) rotate(-3deg); }
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(245,197,16,0.55);
+  margin-bottom: 24px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '·'; margin: 0 12px; opacity: 0.5;
+}
+.hero-h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(48px, 7vw, 84px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 28px;
+  text-wrap: balance;
+}
+.hero-h1 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(180deg, #F5C510 0%, #d4a608 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-h1 .dash { color: rgba(255,255,255,0.36); margin: 0 0.06em; letter-spacing: 0.06em; }
+.hero-lead {
+  font-size: clamp(16px, 1.6vw, 19px);
+  color: rgba(255,255,255,0.62);
+  line-height: 1.65;
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+.hero-lead i {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: rgba(245,197,16,0.78);
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 16px 32px;
+  background: var(--cb-red);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 100px;
+  box-shadow:
+    -1px 2px 0 rgba(0,0,0,0.04),
+    16px 24px 48px -12px rgba(0,0,0,0.42),
+    32px 48px 80px -20px rgba(177,32,38,0.32);
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+}
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    -1px 2px 0 rgba(0,0,0,0.04),
+    20px 32px 56px -12px rgba(0,0,0,0.5),
+    40px 56px 96px -20px rgba(245,197,16,0.28);
+}
+
+/* Stats mountain */
+.hero-stats {
+  display: flex; gap: 28px; margin-top: 64px;
+  align-items: baseline;
+}
+.stat-num-peak {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(56px, 7vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--cb-gold);
+}
+.stat-num-mid {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--cb-gold);
+}
+.stat-italic-plus {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(245,197,16,0.78);
+  margin-left: 0.04em;
+}
+.stat-lbl {
+  display: block;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+  margin-top: 8px;
+}
+.stat-sep {
+  width: 1px; height: 64px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.18), transparent);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §1.3 — MANIFESTO (warm dark + single gold orb + orbital quotes)
+   ════════════════════════════════════════════════════════════════ */
+.s-manifesto {
+  position: relative;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, var(--cb-dark-mid) 0%, var(--cb-dark-warm) 75%),
+    var(--cb-dark-warm);
+  padding: clamp(120px, 16vw, 200px) 0 clamp(140px, 18vw, 220px);
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  margin-bottom: -4%;
+  /* Inner shadow top — "stepping deeper into the room" */
+  box-shadow: inset 0 80px 100px -40px rgba(0,0,0,0.55);
+}
+/* SEAMLESS OUT — gold orb light leaks into BangVang cream below */
+.s-manifesto > .seam-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 180px;
+  z-index: 5; pointer-events: none;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(245,197,16,0.04) 60%,
+    rgba(249,248,244,0.18) 92%,
+    rgba(249,248,244,0.4) 100%);
+}
+.s-manifesto::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+.mf-orb {
+  position: absolute; z-index: 0;
+  width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(circle at 50% 50%,
+    rgba(245,197,16,0.10) 0%,
+    rgba(245,197,16,0.05) 28%,
+    transparent 62%);
+  filter: blur(40px);
+  animation: mf-breathe 11s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mf-breathe {
+  0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.85; }
+  50%     { transform: translate(-50%,-50%) scale(1.06); opacity: 1; }
+}
+
+/* Orbital quotes */
+.mf-quote {
+  position: absolute; z-index: 2;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(13px, 1.1vw, 15px);
+  color: rgba(255,255,255,0.22);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  max-width: 200px;
+}
+.mf-quote--l { top: 22%; left: clamp(16px, 4vw, 80px); }
+.mf-quote--r { bottom: 24%; right: clamp(16px, 4vw, 80px); text-align: right; }
+.mf-quote-mark {
+  display: block;
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 0.4; opacity: 0.5;
+  color: rgba(245,197,16,0.4);
+  margin-bottom: 8px;
+}
+.mf-quote--r .mf-quote-mark { margin-top: 12px; margin-bottom: 0; }
+
+.mf-center {
+  position: relative; z-index: 3;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+.mf-eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(245,197,16,0.55);
+  margin-bottom: clamp(28px, 3vw, 40px);
+}
+.mf-eyebrow::before, .mf-eyebrow::after {
+  content: '·'; margin: 0 12px; opacity: 0.5;
+}
+.mf-h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(34px, 4.6vw, 64px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: rgba(255,255,255,0.92);
+  text-wrap: balance;
+}
+.mf-line { display: block; }
+.mf-line--soft {
+  font-weight: 400;
+  font-size: clamp(20px, 2.4vw, 30px);
+  color: rgba(255,255,255,0.6);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.mf-line--soft em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(245,197,16,0.85);
+}
+.mf-h2 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(180deg, #F5C510 0%, #d4a608 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.mf-sig {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(255,255,255,0.32);
+  letter-spacing: 0.04em;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.mf-cue {
+  position: absolute; z-index: 3;
+  bottom: clamp(40px, 5vw, 64px); left: 50%;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 280ms var(--ease-out);
+}
+.mf-cue:hover { color: rgba(245,197,16,0.85); }
+.mf-cue-line {
+  width: 56px; height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(245,197,16,0.6));
+  transition: width 320ms var(--ease-out);
+}
+.mf-cue:hover .mf-cue-line { width: 88px; }
+.mf-cue-arrow { animation: mf-arrow 2.4s ease-in-out infinite; }
+@keyframes mf-arrow {
+  0%,100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §2.1 — BANGVANG (warm cream + paper grain + gold flecks + ribbon)
+   ════════════════════════════════════════════════════════════════ */
+.s-bangvang {
+  position: relative;
+  background: linear-gradient(180deg, #F9F8F4 0%, #F4F1E8 50%, #EFEAE0 100%);
+  color: rgba(0,0,0,0.85);
+  padding: 140px 0 120px;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* SEAMLESS IN — top 140px receives warm bleed from Manifesto */
+.s-bangvang > .seam-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 140px;
+  z-index: 4; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(245,197,16,0.08) 0%,
+    rgba(245,197,16,0.03) 30%,
+    transparent 90%);
+}
+/* SEAMLESS OUT — bottom 220px deepens toward footer's deep dark */
+.s-bangvang > .seam-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 220px;
+  z-index: 4; pointer-events: none;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(239,234,224,0.0) 30%,
+    rgba(60,42,52,0.12) 70%,
+    rgba(21,17,28,0.32) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Paper grain — multiply blend */
+.s-bangvang::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  mix-blend-mode: multiply;
+}
+
+/* Sunlight beam top-right */
+.bv-beam {
+  position: absolute; top: 0; right: 0; z-index: 0;
+  width: 60%; height: 100%;
+  background: linear-gradient(115deg,
+    transparent 60%,
+    rgba(245,197,16,0.06) 75%,
+    rgba(245,197,16,0.025) 90%,
+    transparent 100%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* Navy spot bottom-left */
+.bv-navy-spot {
+  position: absolute; left: 0; bottom: 0; z-index: 0;
+  width: 30%; height: 30%;
+  background: radial-gradient(ellipse at 10% 95%, rgba(23,33,122,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Gold leaf flecks — 7 SVG sparkles, hand-scattered, individual rotation */
+.bv-fleck {
+  position: absolute; z-index: 2;
+  pointer-events: none;
+  fill: var(--cb-gold);
+  opacity: 0.32;
+  filter: drop-shadow(0 1px 2px rgba(245,197,16,0.18));
+}
+.bv-fleck--1 { top: 14%; left: 18%; width: 6px;  animation: fleck-rot 8s linear infinite; }
+.bv-fleck--2 { top: 32%; left: 82%; width: 9px;  animation: fleck-rot 11s linear infinite reverse; opacity: 0.24; }
+.bv-fleck--3 { top: 58%; left: 12%; width: 4px;  animation: fleck-rot 13s linear infinite; opacity: 0.28; }
+.bv-fleck--4 { top: 72%; left: 76%; width: 11px; animation: fleck-rot 9s linear infinite reverse; opacity: 0.22; }
+.bv-fleck--5 { top: 22%; left: 48%; width: 5px;  animation: fleck-rot 12s linear infinite; opacity: 0.30; }
+.bv-fleck--6 { top: 86%; left: 38%; width: 7px;  animation: fleck-rot 15s linear infinite reverse; opacity: 0.18; }
+.bv-fleck--7 { top: 46%; left: 64%; width: 8px;  animation: fleck-rot 10s linear infinite; opacity: 0.26; }
+@keyframes fleck-rot {
+  from { transform: rotate(0); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Red ribbon at top — brand signature */
+.bv-ribbon {
+  position: absolute; top: 12%; left: 50%;
+  transform: translateX(-50%);
+  width: 24%; height: 1.5px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--cb-red) 30%,
+    var(--cb-red) 70%,
+    transparent);
+  z-index: 2;
+}
+
+.bv-content {
+  position: relative; z-index: 3;
+  text-align: center;
+}
+.bv-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--cb-red);
+  margin-bottom: 18px;
+}
+.bv-h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 5.6vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--cb-navy);
+  margin-bottom: 16px;
+}
+.bv-h2 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cb-red);
+}
+.bv-sub {
+  font-size: 17px;
+  color: rgba(23,33,122,0.55);
+  max-width: 560px;
+  margin: 0 auto 48px;
+  line-height: 1.6;
+}
+
+/* Sample student cards row */
+.bv-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.bv-card {
+  position: relative;
+  background: rgba(255,255,255,0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(23,33,122,0.08);
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.4) inset,
+    0 6px 16px -6px rgba(23,33,122,0.16),
+    0 1px 2px rgba(0,0,0,0.04);
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+  will-change: transform;
+}
+.bv-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 18px 40px -10px rgba(23,33,122,0.24),
+    0 4px 8px rgba(0,0,0,0.06),
+    0 0 0 1px rgba(245,197,16,0.32);
+}
+.bv-band {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #F5C510, #fff8c0 50%, #d4a608);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.bv-name {
+  margin-top: 8px;
+  font-size: 14px; font-weight: 700;
+  color: var(--cb-navy);
+}
+.bv-school {
+  font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(23,33,122,0.4);
+  margin-top: 4px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §7.1 — FOOTER (deepest dark + Mekong constellation + signature)
+   ════════════════════════════════════════════════════════════════ */
+.s-footer {
+  position: relative;
+  background: var(--cb-deepest);
+  color: rgba(255,255,255,0.6);
+  padding: 120px 0 60px;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* SEAMLESS IN — top 240px slow deepening from BangVang cream */
+.s-footer::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 240px;
+  background: linear-gradient(180deg,
+    rgba(239,234,224,0.85) 0%,
+    rgba(120,90,100,0.35) 35%,
+    rgba(40,28,42,0.12) 70%,
+    transparent 100%);
+  z-index: 2; pointer-events: none;
+  mix-blend-mode: normal;
+}
+/* Noise — strongest of all sections */
+.s-footer::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+}
+/* Faint warm horizon — "remembered light" */
+.ftr-horizon {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 220px; z-index: 2;
+  background: linear-gradient(180deg,
+    rgba(177,32,38,0.05) 0%,
+    transparent 22%);
+  pointer-events: none;
+}
+
+/* Mekong constellation — 13 provinces of ĐBSCL as star map */
+.ftr-constellation {
+  position: absolute;
+  top: 30%; left: 60%;
+  width: 32%; height: 50%;
+  z-index: 2; pointer-events: none;
+}
+.ftr-constellation svg {
+  width: 100%; height: 100%;
+  overflow: visible;
+}
+.ftr-star {
+  fill: var(--cb-gold);
+  opacity: 0.6;
+  filter: drop-shadow(0 0 4px rgba(245,197,16,0.6));
+  animation: ftr-twinkle 6s ease-in-out infinite;
+}
+.ftr-star--1 { animation-delay: 0s; }
+.ftr-star--2 { animation-delay: 1.2s; }
+.ftr-star--3 { animation-delay: 2.4s; }
+.ftr-star--4 { animation-delay: 0.6s; }
+.ftr-star--5 { animation-delay: 1.8s; }
+.ftr-star--6 { animation-delay: 3s; }
+.ftr-star--7 { animation-delay: 0.9s; }
+.ftr-star--8 { animation-delay: 2.1s; }
+.ftr-star--9 { animation-delay: 4s; }
+.ftr-star--10{ animation-delay: 1.5s; }
+.ftr-star--11{ animation-delay: 2.7s; }
+.ftr-star--12{ animation-delay: 0.3s; }
+.ftr-star--13{ animation-delay: 3.6s; }
+
+@keyframes ftr-twinkle {
+  0%, 60%, 100% { opacity: 0.6; }
+  72% { opacity: 1; filter: drop-shadow(0 0 8px rgba(245,197,16,0.85)); }
+}
+.ftr-line {
+  stroke: rgba(245,197,16,0.18);
+  stroke-width: 1px;
+  fill: none;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: ftr-line-draw 3.6s var(--ease-out) 0.4s forwards;
+}
+@keyframes ftr-line-draw { to { stroke-dashoffset: 0; } }
+
+/* Signature red line at very bottom */
+.ftr-signature {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--cb-red) 20%,
+    var(--cb-red) 80%,
+    transparent);
+  z-index: 3;
+  transition: filter 320ms var(--ease-out);
+}
+.s-footer:hover .ftr-signature {
+  filter: brightness(1.3) drop-shadow(0 0 8px rgba(177,32,38,0.45));
+}
+
+.ftr-content {
+  position: relative; z-index: 4;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 80px;
+  align-items: end;
+}
+.ftr-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 700;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.ftr-brand .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--cb-gold);
+}
+.ftr-tag {
+  font-size: 14px;
+  color: rgba(255,255,255,0.42);
+  letter-spacing: 0.04em;
+  max-width: 380px;
+}
+.ftr-meta {
+  text-align: right;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.32);
+  line-height: 1.8;
+}
+
+/* GLOBAL: cursor influence — CSS vars ONLY, JS sets transform directly on orbs
+   (CSS calc inside transform conflicts with animation; JS-direct is reliable) */
+
+/* Scroll progress bar — visible, with gold glow */
+.scroll-bar {
+  position: fixed; top: 0; left: 0;
+  height: 3px;
+  width: calc(var(--scroll-progress) * 100%);
+  background: linear-gradient(90deg, var(--cb-red), var(--cb-gold));
+  z-index: 998;
+  transition: width 80ms linear;
+  box-shadow: 0 0 12px rgba(245,197,16,0.45);
+}
+/* Scroll-driven Hero parallax — h1 lifts, lead fades on scroll */
+.hero-h1 {
+  transform: translateY(calc(var(--scroll-progress) * -40px));
+  opacity: calc(1 - var(--scroll-progress) * 1.4);
+  transition: transform 80ms linear, opacity 80ms linear;
+}
+.hero-card {
+  transform: rotate(-3deg) translateY(calc(var(--scroll-progress) * -28px));
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .bv-row { grid-template-columns: 1fr; }
+  .ftr-content { grid-template-columns: 1fr; }
+  .ftr-meta { text-align: left; }
+  .ftr-constellation { display: none; }
+  .mf-quote { display: none; }
+  .hero-stats { flex-wrap: wrap; gap: 16px; }
+  .stat-sep { display: none; }
+}
+
+/* BangVang disclaimer */
+.bv-disclaimer {
+  margin-top: 28px;
+  font-size: 11px;
+  color: rgba(23,33,122,0.45);
+  font-style: italic;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §3 — METHODOLOGY (cream paper, blueprint feel, 4 numbered steps)
+   ════════════════════════════════════════════════════════════════ */
+.s-method {
+  position: relative;
+  background: linear-gradient(180deg, #EFEAE0 0%, #F4F1E8 50%, #EFEAE0 100%);
+  color: rgba(0,0,0,0.85);
+  padding: 120px 0 140px;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Seam from BangVang above */
+.s-method > .seam-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 80px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(239,234,224,0.9) 0%, transparent 100%);
+}
+/* Paper grain */
+.s-method::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p2)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  mix-blend-mode: multiply;
+}
+/* Blueprint grid background — subtle */
+.s-method::after {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(23,33,122,0.035) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(23,33,122,0.035) 0 1px, transparent 1px 32px);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
+}
+.method-header {
+  position: relative; z-index: 3;
+  text-align: center;
+  margin-bottom: 64px;
+}
+.method-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--cb-red);
+  margin-bottom: 16px;
+}
+.method-h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--cb-navy);
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.method-h2 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cb-red);
+}
+.method-sub {
+  font-size: 17px;
+  color: rgba(23,33,122,0.6);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.method-grid {
+  position: relative; z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 920px) { .method-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .method-grid { grid-template-columns: 1fr; } }
+.method-step {
+  position: relative;
+  padding: 32px 24px 28px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(23,33,122,0.08);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 6px 16px -6px rgba(23,33,122,0.14);
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+}
+.method-step:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.8) inset,
+    0 16px 36px -8px rgba(23,33,122,0.22),
+    0 0 0 1px rgba(245,197,16,0.32);
+}
+.method-num {
+  position: absolute; top: -8px; left: 22px;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 88px;
+  font-weight: 400;
+  line-height: 0.8;
+  color: rgba(23,33,122,0.06);
+  pointer-events: none;
+  user-select: none;
+}
+.method-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(245,197,16,0.18), rgba(245,197,16,0.06));
+  border: 1px solid rgba(245,197,16,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+  position: relative; z-index: 2;
+}
+.method-step-h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cb-navy);
+  margin-bottom: 10px;
+  position: relative; z-index: 2;
+}
+.method-step-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(23,33,122,0.6);
+  position: relative; z-index: 2;
+}
+.method-step-meta {
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(177,32,38,0.7);
+  font-weight: 600;
+  position: relative; z-index: 2;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §4 — COURSES (warm dark, classical pillars feel, 3 tier cards)
+   ════════════════════════════════════════════════════════════════ */
+.s-courses {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, var(--cb-dark-mid) 0%, var(--cb-dark-warm) 70%),
+    var(--cb-dark-warm);
+  color: rgba(255,255,255,0.92);
+  padding: 130px 0 130px;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Seam in from cream */
+.s-courses > .seam-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 200px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(239,234,224,0.6) 0%, rgba(60,42,52,0.3) 40%, transparent 100%);
+  mix-blend-mode: multiply;
+}
+/* Noise */
+.s-courses::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none; opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='nc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch' seed='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23nc)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+/* Pillar shafts */
+.s-courses::after {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.025) 0%, transparent 80%) 12.5% 0 / 6vw 100% no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,0.045) 0%, transparent 80%) 50% 0 / 6vw 100% no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,0.025) 0%, transparent 80%) 87.5% 0 / 6vw 100% no-repeat,
+    radial-gradient(ellipse 40% 30% at 50% 100%, rgba(23,33,122,0.4) 0%, transparent 70%);
+}
+.courses-header {
+  position: relative; z-index: 3;
+  text-align: center;
+  margin-bottom: 60px;
+}
+.courses-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(245,197,16,0.6);
+  margin-bottom: 16px;
+}
+.courses-h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.courses-h2 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(180deg, #F5C510, #d4a608);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.courses-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.55);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.courses-grid {
+  position: relative; z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+@media (max-width: 920px) { .courses-grid { grid-template-columns: 1fr; max-width: 480px; } }
+.course-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 36px 28px 32px;
+  background: rgba(20, 22, 56, 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 12px 32px -8px rgba(0,0,0,0.4);
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out), border-color 320ms var(--ease-out);
+}
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(245,197,16,0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    0 24px 56px -12px rgba(0,0,0,0.55),
+    0 0 40px -8px rgba(245,197,16,0.18);
+}
+.course-card--featured {
+  background: rgba(28, 30, 70, 0.7);
+  border-color: rgba(245,197,16,0.32);
+  transform: translateY(-12px);
+}
+.course-card--featured:hover { transform: translateY(-18px); }
+.course-card--featured::before {
+  content: 'Phổ biến nhất';
+  position: absolute; top: -12px; left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  background: linear-gradient(135deg, #F5C510, #d4a608);
+  color: #15111c;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.course-tier {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(245,197,16,0.7);
+  margin-bottom: 14px;
+}
+.course-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: rgba(255,255,255,0.95);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.course-band-target {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 24px;
+  font-style: italic;
+}
+.course-features {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 28px;
+  flex: 1;
+}
+.course-features li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.78);
+  padding-left: 22px;
+  position: relative;
+}
+.course-features li::before {
+  content: '✓';
+  position: absolute; left: 0; top: 0;
+  color: var(--cb-gold);
+  font-weight: 700;
+  font-size: 14px;
+}
+.course-meta {
+  display: flex; gap: 14px; align-items: baseline;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.course-duration {
+  font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.85);
+}
+.course-format {
+  font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+.course-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px;
+  background: rgba(177,32,38,0.18);
+  color: rgba(255,255,255,0.95);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(177,32,38,0.5);
+  transition: background 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+.course-cta:hover {
+  background: rgba(177,32,38,0.42);
+  border-color: rgba(177,32,38,0.85);
+}
+.course-card--featured .course-cta {
+  background: var(--cb-red);
+  border-color: var(--cb-red);
+}
+.course-card--featured .course-cta:hover {
+  background: #d12530;
+  border-color: #d12530;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §5 — WHY AURELIUS (cream → 4 reason cards with serif emphasis)
+   ════════════════════════════════════════════════════════════════ */
+.s-why {
+  position: relative;
+  background: linear-gradient(180deg, #F4F1E8 0%, #F9F8F4 60%, #F4F1E8 100%);
+  color: rgba(0,0,0,0.85);
+  padding: 130px 0 140px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.s-why > .seam-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 180px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(21,17,28,0.55) 0%, rgba(60,42,52,0.18) 40%, transparent 100%);
+}
+.s-why::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='pw'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pw)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  mix-blend-mode: multiply;
+}
+.why-header {
+  position: relative; z-index: 3;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 64px;
+}
+.why-h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--cb-navy);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.why-h2 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cb-red);
+}
+.why-grid {
+  position: relative; z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+@media (max-width: 720px) { .why-grid { grid-template-columns: 1fr; } }
+.why-item {
+  display: flex; gap: 22px;
+  padding: 28px 26px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(23,33,122,0.06);
+  border-radius: 16px;
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+}
+.why-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -10px rgba(23,33,122,0.22);
+}
+.why-icon {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(177,32,38,0.12), rgba(245,197,16,0.16));
+  border: 1px solid rgba(177,32,38,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.why-h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cb-navy);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.why-h3 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cb-red);
+}
+.why-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(23,33,122,0.65);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §6 — LEAD FORM (warm dark, single warm desk-lamp spot, focused)
+   ════════════════════════════════════════════════════════════════ */
+.s-form {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(245,197,16,0.07) 0%, transparent 60%),
+    var(--cb-dark-warm);
+  color: rgba(255,255,255,0.92);
+  padding: 130px 0 130px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.s-form > .seam-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 180px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(244,241,232,0.5) 0%, rgba(60,42,52,0.18) 50%, transparent 100%);
+  mix-blend-mode: multiply;
+}
+.s-form::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none; opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='nf'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch' seed='6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23nf)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+.form-wrap {
+  position: relative; z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  max-width: 1080px;
+  margin: 0 auto;
+  align-items: start;
+}
+@media (max-width: 920px) { .form-wrap { grid-template-columns: 1fr; gap: 40px; } }
+.form-intro h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.form-intro h2 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(180deg, #F5C510, #d4a608);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.form-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(245,197,16,0.6);
+  margin-bottom: 14px;
+}
+.form-intro p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.62);
+  line-height: 1.7;
+  max-width: 380px;
+}
+.form-perks {
+  margin-top: 28px;
+  list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.form-perks li {
+  font-size: 13px;
+  color: rgba(255,255,255,0.78);
+  padding-left: 22px;
+  position: relative;
+}
+.form-perks li::before {
+  content: '★';
+  position: absolute; left: 0;
+  color: var(--cb-gold);
+}
+.form-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 32px 28px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 24px 56px -16px rgba(0,0,0,0.5);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+@media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field--full { grid-column: 1 / -1; }
+.form-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+}
+.form-input,
+.form-select,
+.form-textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: rgba(255,255,255,0.95);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 220ms var(--ease-out), background 220ms var(--ease-out);
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: rgba(245,197,16,0.6);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 0 3px rgba(245,197,16,0.12);
+}
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: rgba(255,255,255,0.32);
+}
+.form-textarea { resize: vertical; min-height: 80px; }
+.form-select { cursor: pointer; }
+.form-select option { background: var(--cb-dark-warm); color: white; }
+.form-submit {
+  width: 100%;
+  margin-top: 8px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 24px;
+  background: var(--cb-red);
+  color: white;
+  border: 0;
+  border-radius: 100px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    -1px 2px 0 rgba(0,0,0,0.06),
+    16px 24px 48px -12px rgba(0,0,0,0.45),
+    0 0 32px -8px rgba(177,32,38,0.42);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    -1px 2px 0 rgba(0,0,0,0.06),
+    20px 32px 56px -12px rgba(0,0,0,0.55),
+    0 0 40px -8px rgba(245,197,16,0.45);
+}
+.form-submit:active { transform: translateY(0); }
+.form-success {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: rgba(34,158,104,0.12);
+  border: 1px solid rgba(34,158,104,0.3);
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.92);
+  text-align: center;
+}
+.form-success.is-show { display: block; }
+.form-legal {
+  margin-top: 14px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   §7 — FAQ (cream, restrained, accordion)
+   ════════════════════════════════════════════════════════════════ */
+.s-faq {
+  position: relative;
+  background: linear-gradient(180deg, #F4F1E8 0%, #EFEAE0 100%);
+  color: rgba(0,0,0,0.85);
+  padding: 120px 0 120px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.s-faq > .seam-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 180px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(21,17,28,0.55) 0%, rgba(60,42,52,0.18) 40%, transparent 100%);
+}
+.s-faq::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none; opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='pf'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pf)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  mix-blend-mode: multiply;
+}
+/* Massive ? watermark */
+.s-faq::after {
+  content: '?';
+  position: absolute; top: 25%; right: -8%;
+  z-index: 0;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(360px, 50vw, 600px);
+  font-weight: 700;
+  color: rgba(23,33,122,0.022);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.faq-wrap {
+  position: relative; z-index: 3;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.faq-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.faq-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--cb-red);
+  margin-bottom: 14px;
+}
+.faq-h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--cb-navy);
+  text-wrap: balance;
+}
+.faq-h2 .serif {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cb-red);
+}
+.faq-list {
+  display: flex; flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(23,33,122,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.faq-item[open] {
+  border-color: rgba(245,197,16,0.4);
+  box-shadow: 0 8px 22px -8px rgba(23,33,122,0.18);
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cb-navy);
+  transition: color 220ms var(--ease-out);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+';
+  font-family: 'Instrument Serif', serif;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--cb-red);
+  transition: transform 320ms var(--ease-out);
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-answer {
+  padding: 0 24px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(23,33,122,0.7);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   STICKY CTA — appears after scroll, pulse to draw attention
+   ════════════════════════════════════════════════════════════════ */
+.sticky-cta {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 997;
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 22px 14px 18px;
+  background: var(--cb-red);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  border-radius: 100px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.18) inset,
+    0 14px 32px -8px rgba(0,0,0,0.45),
+    0 0 36px -6px rgba(245,197,16,0.32);
+  opacity: 0;
+  transform: translateY(20px) scale(0.92);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  pointer-events: none;
+}
+.sticky-cta.is-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  animation: cta-pulse 3s ease-in-out infinite 1.5s;
+}
+.sticky-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.22) inset,
+    0 18px 40px -10px rgba(0,0,0,0.55),
+    0 0 48px -6px rgba(245,197,16,0.5);
+  animation: none;
+}
+.sticky-cta__dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--cb-gold);
+  box-shadow: 0 0 10px rgba(245,197,16,0.85);
+  animation: cta-dot 1.6s ease-in-out infinite;
+}
+@keyframes cta-pulse {
+  0%, 100% { box-shadow:
+    0 1px 0 rgba(255,255,255,0.18) inset,
+    0 14px 32px -8px rgba(0,0,0,0.45),
+    0 0 0 0 rgba(245,197,16,0.5); }
+  50%      { box-shadow:
+    0 1px 0 rgba(255,255,255,0.18) inset,
+    0 14px 32px -8px rgba(0,0,0,0.45),
+    0 0 0 14px rgba(245,197,16,0); }
+}
+@keyframes cta-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.7); }
+}
+@media (max-width: 540px) {
+  .sticky-cta {
+    bottom: 16px; right: 16px; left: 16px;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+}
+
+/* Back-to-top button (small, secondary to sticky CTA) */
+.back-top {
+  position: fixed;
+  bottom: 88px; right: 28px;
+  z-index: 996;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 22, 56, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  color: rgba(255,255,255,0.78);
+  text-decoration: none;
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out), background 220ms var(--ease-out);
+  pointer-events: none;
+}
+.back-top.is-show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-top:hover {
+  background: rgba(245,197,16,0.18);
+  border-color: rgba(245,197,16,0.5);
+  color: var(--cb-gold);
+}
+@media (max-width: 540px) {
+  .back-top {
+    bottom: 76px; right: auto; left: 16px;
+    width: 36px; height: 36px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: opacity 200ms ease !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-brand" href="#top">
+    <span class="nav-brand-mark">A</span>
+    <span class="nav-brand-name">URELIUS</span>
+    <span class="nav-brand-sub">IELTS</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#methodology">Phương pháp</a>
+    <a href="#courses">Khóa học</a>
+    <a href="#proof">Học viên</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#form">Kiểm tra năng lực</a>
+  </nav>
+</header>
+
+<div class="scroll-bar" aria-hidden="true"></div>
+
+<!-- ════════════ §1.1 HERO A ════════════ -->
+<section class="s-hero" id="top">
+  <div class="orb orb--red" aria-hidden="true"></div>
+  <div class="orb orb--navy" aria-hidden="true"></div>
+  <div class="orb orb--gold-rim" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Aurelius IELTS · Lộ trình cá nhân hóa · Online &amp; Offline</p>
+      <h1 class="hero-h1">
+        IELTS có phương pháp <span class="dash">—</span><br>
+        có <span class="serif">lộ trình</span>, có kết quả.
+      </h1>
+      <p class="hero-lead">
+        Học bài bản. Luyện <i>đúng</i> điểm yếu. Thi tự tin với lộ trình được thiết kế riêng cho mục tiêu band của bạn.
+      </p>
+      <a href="#form" class="hero-cta">Đăng ký kiểm tra năng lực miễn phí →</a>
+
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num-peak" data-countup="500" data-suffix="+">0</span>
+          <span class="stat-lbl">Học viên đã hoàn thành</span>
+        </div>
+        <div class="stat-sep" aria-hidden="true"></div>
+        <div>
+          <span class="stat-num-mid" data-countup="6" data-suffix="+">0</span>
+          <span class="stat-lbl">Năm chuyên IELTS</span>
+        </div>
+        <div class="stat-sep" aria-hidden="true"></div>
+        <div>
+          <span class="stat-num-mid" data-countup="8.0">0.0</span>
+          <span class="stat-lbl">Band cao nhất</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card-wrap">
+      <article class="hero-card">
+        <div class="hero-card-head">
+          <span>IELTS · Result</span>
+          <span>03/2025</span>
+        </div>
+        <div class="hero-card-overall">
+          <span class="hero-card-band">8.0</span>
+          <span class="hero-card-band-lbl">Overall<br>Band Score</span>
+        </div>
+        <div class="hero-card-skills">
+          <div class="hero-card-skill">
+            <div class="hero-card-skill-bar-wrap"><div class="hero-card-skill-bar" style="height: 53px;"></div></div>
+            <span class="hero-card-skill-val">8.5</span>
+            <span class="hero-card-skill-key">L</span>
+          </div>
+          <div class="hero-card-skill">
+            <div class="hero-card-skill-bar-wrap"><div class="hero-card-skill-bar" style="height: 50px;"></div></div>
+            <span class="hero-card-skill-val">8.0</span>
+            <span class="hero-card-skill-key">R</span>
+          </div>
+          <div class="hero-card-skill">
+            <div class="hero-card-skill-bar-wrap"><div class="hero-card-skill-bar" style="height: 47px;"></div></div>
+            <span class="hero-card-skill-val">7.5</span>
+            <span class="hero-card-skill-key">W</span>
+          </div>
+          <div class="hero-card-skill">
+            <div class="hero-card-skill-bar-wrap"><div class="hero-card-skill-bar" style="height: 47px;"></div></div>
+            <span class="hero-card-skill-val">7.5</span>
+            <span class="hero-card-skill-key">S</span>
+          </div>
+        </div>
+        <div class="hero-card-name">Học viên Aurelius · 03/2025</div>
+      </article>
+
+      <div class="hero-badge hero-badge--band" aria-hidden="true">
+        <div class="hero-badge-num">8.0</div>
+        <div>
+          <div class="hero-badge-ttl">Band cao nhất</div>
+          <div class="hero-badge-sub">Khóa Mastery 2025</div>
+        </div>
+      </div>
+      <div class="hero-badge hero-badge--idp" aria-hidden="true">
+        <div class="hero-badge-ico hero-badge-ico--navy">⚖</div>
+        <div>
+          <div class="hero-badge-ttl">Phương pháp</div>
+          <div class="hero-badge-sub">4 bước · cá nhân hóa</div>
+        </div>
+      </div>
+      <div class="hero-badge hero-badge--loc" aria-hidden="true">
+        <div class="hero-badge-ico hero-badge-ico--red">⏱</div>
+        <div>
+          <div class="hero-badge-ttl">Lộ trình rõ ràng</div>
+          <div class="hero-badge-sub">3 / 6 / 9 tháng</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seam-bottom" aria-hidden="true"></div>
+</section>
+
+<!-- ════════════ §1.3 MANIFESTO ════════════ -->
+<section class="s-manifesto" id="manifesto">
+  <div class="mf-orb" aria-hidden="true"></div>
+
+  <div class="mf-quote mf-quote--l" aria-hidden="true">
+    <span class="mf-quote-mark">&ldquo;</span>
+    <span>Học cho hiểu, không học cho thuộc.</span>
+  </div>
+  <div class="mf-quote mf-quote--r" aria-hidden="true">
+    <span>Thi cho band, không thi cho may.</span>
+    <span class="mf-quote-mark">&rdquo;</span>
+  </div>
+
+  <div class="mf-center">
+    <p class="mf-eyebrow">METHOD · DISCIPLINE · RESULT</p>
+    <h2 class="mf-h2">
+      <span class="mf-line">Chúng tôi không bán</span>
+      <span class="mf-line"><span class="serif">phép màu</span>.</span>
+      <span class="mf-line mf-line--soft">
+        Chỉ có một <em>lộ trình</em> được đo đếm,
+      </span>
+      <span class="mf-line mf-line--soft">
+        và một <em>nỗ lực</em> được hướng dẫn đúng.
+      </span>
+    </h2>
+    <p class="mf-sig">— Aurelius IELTS</p>
+  </div>
+
+  <a class="mf-cue" href="#methodology">
+    <span>Phương pháp 4 bước</span>
+    <span class="mf-cue-line"></span>
+    <span class="mf-cue-arrow">↓</span>
+  </a>
+
+  <div class="seam-bottom" aria-hidden="true"></div>
+</section>
+
+<!-- ════════════ §2.1 BANGVANG ════════════ -->
+<section class="s-bangvang" id="bangvang">
+  <div class="seam-top" aria-hidden="true"></div>
+  <div class="bv-beam" aria-hidden="true"></div>
+  <div class="bv-navy-spot" aria-hidden="true"></div>
+  <div class="bv-ribbon" aria-hidden="true"></div>
+
+  <!-- 7 gold flecks -->
+  <svg class="bv-fleck bv-fleck--1" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7 5 L12 6 L7 7 L6 12 L5 7 L0 6 L5 5 Z"/></svg>
+  <svg class="bv-fleck bv-fleck--2" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7 5 L12 6 L7 7 L6 12 L5 7 L0 6 L5 5 Z"/></svg>
+  <svg class="bv-fleck bv-fleck--3" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7 5 L12 6 L7 7 L6 12 L5 7 L0 6 L5 5 Z"/></svg>
+  <svg class="bv-fleck bv-fleck--4" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7 5 L12 6 L7 7 L6 12 L5 7 L0 6 L5 5 Z"/></svg>
+  <svg class="bv-fleck bv-fleck--5" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7 5 L12 6 L7 7 L6 12 L5 7 L0 6 L5 5 Z"/></svg>
+  <svg class="bv-fleck bv-fleck--6" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7 5 L12 6 L7 7 L6 12 L5 7 L0 6 L5 5 Z"/></svg>
+  <svg class="bv-fleck bv-fleck--7" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7 5 L12 6 L7 7 L6 12 L5 7 L0 6 L5 5 Z"/></svg>
+
+  <div class="container bv-content">
+    <p class="bv-eyebrow">PROOF FIRST</p>
+    <h2 class="bv-h2">
+      Kết quả <span class="serif">thật</span> từ học viên.
+    </h2>
+    <p class="bv-sub">
+      Lộ trình Aurelius được kiểm chứng qua từng band score. Dưới đây là kết quả minh họa từ học viên đã hoàn thành chương trình.
+    </p>
+
+    <div class="bv-row">
+      <article class="bv-card">
+        <div class="bv-band">8.0</div>
+        <div class="bv-name">L. M. A.</div>
+        <div class="bv-school">Mastery · 9 tháng · Du học Úc</div>
+      </article>
+      <article class="bv-card">
+        <div class="bv-band">7.5</div>
+        <div class="bv-name">N. T. P.</div>
+        <div class="bv-school">Target · 6 tháng · Visa định cư</div>
+      </article>
+      <article class="bv-card">
+        <div class="bv-band">7.0</div>
+        <div class="bv-name">P. D. K.</div>
+        <div class="bv-school">Target · 5 tháng · Xét tuyển ĐH</div>
+      </article>
+    </div>
+    <p class="bv-disclaimer">* Tên đã mã hóa theo yêu cầu bảo mật. Kết quả phụ thuộc năng lực và nỗ lực của từng học viên.</p>
+  </div>
+
+  <div class="seam-bottom" aria-hidden="true"></div>
+</section>
+
+<!-- ════════════ §3 METHODOLOGY ════════════ -->
+<section class="s-method" id="methodology">
+  <div class="seam-top" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="method-header">
+      <p class="method-eyebrow">Phương pháp Aurelius</p>
+      <h2 class="method-h2">
+        4 bước. Không có <span class="serif">shortcut</span>.
+      </h2>
+      <p class="method-sub">
+        Một lộ trình IELTS chuẩn không bắt đầu bằng học từ vựng — mà bằng việc hiểu chính xác bạn đang ở đâu và sẽ đi đâu.
+      </p>
+    </div>
+
+    <div class="method-grid">
+      <article class="method-step">
+        <span class="method-num" aria-hidden="true">01</span>
+        <div class="method-icon">⊙</div>
+        <h3 class="method-step-h3">Đánh giá năng lực</h3>
+        <p class="method-step-desc">Bài kiểm tra mô phỏng IELTS đầy đủ 4 kỹ năng. Phân tích chi tiết điểm mạnh, điểm yếu, và band thực tế hiện tại.</p>
+        <p class="method-step-meta">90 phút · miễn phí</p>
+      </article>
+
+      <article class="method-step">
+        <span class="method-num" aria-hidden="true">02</span>
+        <div class="method-icon">◈</div>
+        <h3 class="method-step-h3">Lộ trình cá nhân</h3>
+        <p class="method-step-desc">Thiết kế giáo án riêng theo band hiện tại, band mục tiêu, deadline thi và mục đích sử dụng (du học, định cư, xét tuyển).</p>
+        <p class="method-step-meta">3 / 6 / 9 tháng</p>
+      </article>
+
+      <article class="method-step">
+        <span class="method-num" aria-hidden="true">03</span>
+        <div class="method-icon">◐</div>
+        <h3 class="method-step-h3">Luyện thực chiến</h3>
+        <p class="method-step-desc">Lớp nhỏ ≤ 8 học viên. Mock test hàng tuần với feedback chi tiết từng câu. Speaking 1-1 với giáo viên IELTS 8.0+.</p>
+        <p class="method-step-meta">8h / tuần</p>
+      </article>
+
+      <article class="method-step">
+        <span class="method-num" aria-hidden="true">04</span>
+        <div class="method-icon">★</div>
+        <h3 class="method-step-h3">Sẵn sàng thi thật</h3>
+        <p class="method-step-desc">Hỗ trợ đăng ký IDP/BC, mock test final mô phỏng phòng thi, kiểm soát tâm lý và chiến thuật thi từng skill.</p>
+        <p class="method-step-meta">2 tuần trước thi</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ §4 COURSES ════════════ -->
+<section class="s-courses" id="courses">
+  <div class="seam-top" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="courses-header">
+      <p class="courses-eyebrow">3 tiers · 1 phương pháp</p>
+      <h2 class="courses-h2">
+        Khóa học theo <span class="serif">band</span> mục tiêu
+      </h2>
+      <p class="courses-sub">
+        Mỗi học viên là một xuất phát điểm khác nhau. Cùng một phương pháp, ba lộ trình thiết kế phù hợp với bạn.
+      </p>
+    </div>
+
+    <div class="courses-grid">
+      <article class="course-card">
+        <p class="course-tier">Tier I · Foundation</p>
+        <h3 class="course-name">Aurelius<br>Foundation</h3>
+        <p class="course-band-target">Hiện tại 0 → 5.0 · Mục tiêu 5.5 — 6.0</p>
+        <ul class="course-features">
+          <li>Xây nền tảng ngữ pháp + từ vựng học thuật</li>
+          <li>Kỹ năng đọc — viết — nghe — nói cơ bản</li>
+          <li>Mock test hàng tháng + chữa chi tiết</li>
+          <li>Lớp ≤ 10 học viên · 6h / tuần</li>
+        </ul>
+        <div class="course-meta">
+          <span class="course-duration">4 — 6 tháng</span>
+          <span class="course-format">Online · Offline</span>
+        </div>
+        <a href="#form" class="course-cta">Đăng ký tư vấn →</a>
+      </article>
+
+      <article class="course-card course-card--featured">
+        <p class="course-tier">Tier II · Target</p>
+        <h3 class="course-name">Aurelius<br>Target</h3>
+        <p class="course-band-target">Hiện tại 5.0 → 6.5 · Mục tiêu 6.5 — 7.5</p>
+        <ul class="course-features">
+          <li>Tập trung kỹ năng yếu nhất (đo qua placement)</li>
+          <li>Speaking 1-1 với giáo viên 8.0+</li>
+          <li>Mock test hàng tuần · feedback theo từng câu</li>
+          <li>Lớp ≤ 8 học viên · 8h / tuần</li>
+          <li>Hỗ trợ đăng ký IDP/BC</li>
+        </ul>
+        <div class="course-meta">
+          <span class="course-duration">3 — 6 tháng</span>
+          <span class="course-format">Online · Offline</span>
+        </div>
+        <a href="#form" class="course-cta">Đăng ký tư vấn →</a>
+      </article>
+
+      <article class="course-card">
+        <p class="course-tier">Tier III · Mastery</p>
+        <h3 class="course-name">Aurelius<br>Mastery</h3>
+        <p class="course-band-target">Hiện tại 6.5 → 7.5 · Mục tiêu 7.5 — 8.5</p>
+        <ul class="course-features">
+          <li>Kỹ thuật high-band: writing 7.5+ và speaking 8.0+</li>
+          <li>Speaking 1-1 + Writing 1-1 với senior trainer</li>
+          <li>Mock test 2 lần/tuần · band-7+ benchmarking</li>
+          <li>Lớp ≤ 6 học viên · 10h / tuần</li>
+          <li>Tâm lý phòng thi + chiến thuật high-band</li>
+        </ul>
+        <div class="course-meta">
+          <span class="course-duration">3 — 5 tháng</span>
+          <span class="course-format">Online · Offline · 1-1</span>
+        </div>
+        <a href="#form" class="course-cta">Đăng ký tư vấn →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ §5 WHY AURELIUS ════════════ -->
+<section class="s-why" id="proof">
+  <div class="seam-top" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="why-header">
+      <h2 class="why-h2">
+        Vì sao học viên chọn <span class="serif">Aurelius</span>
+      </h2>
+    </div>
+
+    <div class="why-grid">
+      <article class="why-item">
+        <div class="why-icon">⊕</div>
+        <div>
+          <h3 class="why-h3">Phương pháp <span class="serif">đo đếm được</span></h3>
+          <p class="why-desc">Mỗi tuần học viên có báo cáo tiến độ chi tiết. Band mục tiêu được chia nhỏ thành milestones. Bạn biết mình đang ở đâu, còn cách đích bao xa, và tuần tới phải làm gì.</p>
+        </div>
+      </article>
+
+      <article class="why-item">
+        <div class="why-icon">◇</div>
+        <div>
+          <h3 class="why-h3">Giáo viên <span class="serif">8.0+</span> overall</h3>
+          <p class="why-desc">100% giáo viên có band overall 8.0 trở lên, được training nội bộ về phương pháp Aurelius và phương pháp dạy IELTS chuẩn quốc tế. Speaking 1-1 luôn từ giáo viên có band Speaking 8.0+.</p>
+        </div>
+      </article>
+
+      <article class="why-item">
+        <div class="why-icon">◔</div>
+        <div>
+          <h3 class="why-h3">Lớp <span class="serif">nhỏ</span>, không pha trộn band</h3>
+          <p class="why-desc">Lớp ≤ 8 học viên ở Target tier, ≤ 6 ở Mastery. Học viên cùng band và cùng deadline ngồi chung lớp — không có tình trạng giáo viên phải "dạy giữa" giữa nhiều band khác nhau.</p>
+        </div>
+      </article>
+
+      <article class="why-item">
+        <div class="why-icon">◑</div>
+        <div>
+          <h3 class="why-h3">Mock test <span class="serif">như thi thật</span></h3>
+          <p class="why-desc">Hàng tuần có mock test mô phỏng đầy đủ 4 skill, theo đúng format computer-based IELTS. Bạn không lạ phòng thi vào ngày thi thật — vì đã thi 8-12 lần ở Aurelius rồi.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ §6 LEAD FORM ════════════ -->
+<section class="s-form" id="form">
+  <div class="seam-top" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="form-wrap">
+      <div class="form-intro">
+        <p class="form-eyebrow">Bước đầu tiên</p>
+        <h2>
+          Kiểm tra <span class="serif">năng lực</span><br>miễn phí — 90 phút.
+        </h2>
+        <p>
+          Bài test mô phỏng IELTS đầy đủ 4 kỹ năng. Sau bài test, học viên nhận kết quả chi tiết kèm gợi ý lộ trình phù hợp — không cần đăng ký khóa học.
+        </p>
+        <ul class="form-perks">
+          <li>Đánh giá band thực tế 4 kỹ năng (L · R · W · S)</li>
+          <li>Báo cáo điểm yếu cụ thể, không chung chung</li>
+          <li>Gợi ý lộ trình 3 / 6 / 9 tháng theo deadline</li>
+          <li>Tư vấn 1-1 với senior trainer (30 phút)</li>
+        </ul>
+      </div>
+
+      <form class="form-card" id="lead-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="lf-name">Họ và tên *</label>
+            <input class="form-input" id="lf-name" name="name" type="text" placeholder="Nguyễn Văn A" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lf-phone">Số điện thoại *</label>
+            <input class="form-input" id="lf-phone" name="phone" type="tel" placeholder="0901 234 567" required pattern="[0-9 +]{9,15}">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="lf-band-now">Band hiện tại</label>
+            <select class="form-select" id="lf-band-now" name="band_now">
+              <option value="">— Chọn —</option>
+              <option>Chưa thi bao giờ</option>
+              <option>Dưới 5.0</option>
+              <option>5.0 — 5.5</option>
+              <option>6.0 — 6.5</option>
+              <option>7.0 — 7.5</option>
+              <option>8.0+</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lf-band-target">Band mục tiêu *</label>
+            <select class="form-select" id="lf-band-target" name="band_target" required>
+              <option value="">— Chọn —</option>
+              <option>5.5 — 6.0</option>
+              <option>6.5 — 7.0</option>
+              <option>7.5 — 8.0</option>
+              <option>8.0+</option>
+              <option>Chưa rõ — cần tư vấn</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field form-field--full" style="margin-bottom:14px;">
+          <label class="form-label" for="lf-deadline">Deadline thi mong muốn</label>
+          <select class="form-select" id="lf-deadline" name="deadline">
+            <option value="">— Chọn —</option>
+            <option>Trong 3 tháng tới</option>
+            <option>3 — 6 tháng</option>
+            <option>6 — 12 tháng</option>
+            <option>Chưa có deadline</option>
+          </select>
+        </div>
+
+        <div class="form-field form-field--full" style="margin-bottom:18px;">
+          <label class="form-label" for="lf-note">Ghi chú thêm (không bắt buộc)</label>
+          <textarea class="form-textarea" id="lf-note" name="note" placeholder="Mục đích thi (du học / định cư / xét tuyển)…"></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">
+          Đặt lịch kiểm tra năng lực miễn phí →
+        </button>
+
+        <div class="form-success" id="lf-success">
+          ✓ Cảm ơn bạn! Aurelius sẽ liên hệ trong vòng 24h để xếp lịch kiểm tra năng lực.
+        </div>
+
+        <p class="form-legal">
+          Bằng việc gửi thông tin, bạn đồng ý cho Aurelius IELTS liên hệ tư vấn. Thông tin được bảo mật và không chia sẻ với bên thứ ba.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ §7 FAQ ════════════ -->
+<section class="s-faq" id="faq">
+  <div class="seam-top" aria-hidden="true"></div>
+
+  <div class="container faq-wrap">
+    <div class="faq-header">
+      <p class="faq-eyebrow">Câu hỏi thường gặp</p>
+      <h2 class="faq-h2">
+        Mọi điều bạn cần <span class="serif">biết</span>.
+      </h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Học phí mỗi khóa bao nhiêu?</summary>
+        <div class="faq-answer">
+          Học phí phụ thuộc vào tier (Foundation / Target / Mastery), thời lượng và hình thức (online / offline / 1-1). Sau bài kiểm tra năng lực miễn phí, Aurelius sẽ tư vấn lộ trình và báo giá cụ thể trong vòng 24h. Liên hệ hotline để nhận bảng giá tham khảo.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Tôi chưa thi IELTS bao giờ, có học được không?</summary>
+        <div class="faq-answer">
+          Hoàn toàn được. Khóa Foundation được thiết kế cho học viên xuất phát từ 0 hoặc dưới 5.0. Aurelius xây nền tảng ngữ pháp và từ vựng học thuật trước, sau đó mới đến kỹ năng IELTS chuyên sâu. Lộ trình thường là 4 — 6 tháng để đạt 5.5 — 6.0.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Lớp học online và offline khác nhau thế nào?</summary>
+        <div class="faq-answer">
+          Cùng giáo viên, cùng giáo trình, cùng phương pháp. Lớp offline có thêm môi trường học chung trực tiếp và buổi mock test tại phòng thi mô phỏng. Lớp online dùng nền tảng Zoom + LMS riêng của Aurelius để chữa bài, theo dõi tiến độ và làm mock test computer-based đúng format thật.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Aurelius có cam kết band đầu ra không?</summary>
+        <div class="faq-answer">
+          Aurelius không cam kết band tuyệt đối — vì kết quả phụ thuộc vào nỗ lực và năng lực của từng học viên. Tuy nhiên, Aurelius cam kết: (1) lộ trình được đo đếm hàng tuần, (2) học viên được học lại miễn phí nếu chưa đạt mức band cam kết theo placement, (3) hỗ trợ đăng ký thi và tư vấn chiến thuật phòng thi đến tận ngày thi.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Lớp tối đa bao nhiêu học viên?</summary>
+        <div class="faq-answer">
+          Foundation tối đa 10 học viên. Target tối đa 8 học viên. Mastery tối đa 6 học viên. Speaking 1-1 luôn là 1 giáo viên — 1 học viên. Aurelius giữ lớp nhỏ để mỗi học viên đều được giáo viên theo sát chữa bài và phản hồi cá nhân.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Có học thử / dự giờ trước khi đăng ký được không?</summary>
+        <div class="faq-answer">
+          Có. Sau khi làm bài kiểm tra năng lực miễn phí và nhận tư vấn lộ trình, học viên được dự giờ 1 buổi học mẫu cùng tier mục tiêu. Không bắt buộc đăng ký sau khi học thử.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Aurelius có hỗ trợ đăng ký thi IDP / BC không?</summary>
+        <div class="faq-answer">
+          Có. Aurelius hỗ trợ học viên đăng ký kỳ thi tại các điểm thi IDP / British Council uy tín, tư vấn lịch thi phù hợp với deadline du học/định cư, và mock test final 2 tuần trước ngày thi để kiểm soát tâm lý.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ §7.1 FOOTER ════════════ -->
+<section class="s-footer" id="footer">
+  <div class="ftr-horizon" aria-hidden="true"></div>
+
+  <div class="ftr-constellation" aria-hidden="true">
+    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+      <!-- Mekong Delta 13 provinces — abstract constellation -->
+      <polyline class="ftr-line" points="
+        50,40 90,52 140,38 180,60 230,48 270,72 220,100 270,128
+        180,120 130,140 80,128 50,160 110,168" />
+      <circle class="ftr-star ftr-star--1"  cx="50"  cy="40"  r="2.2"/>
+      <circle class="ftr-star ftr-star--2"  cx="90"  cy="52"  r="1.8"/>
+      <circle class="ftr-star ftr-star--3"  cx="140" cy="38"  r="2"/>
+      <circle class="ftr-star ftr-star--4"  cx="180" cy="60"  r="1.6"/>
+      <circle class="ftr-star ftr-star--5"  cx="230" cy="48"  r="2.4"/>
+      <circle class="ftr-star ftr-star--6"  cx="270" cy="72"  r="1.8"/>
+      <circle class="ftr-star ftr-star--7"  cx="220" cy="100" r="2"/>
+      <circle class="ftr-star ftr-star--8"  cx="270" cy="128" r="1.6"/>
+      <circle class="ftr-star ftr-star--9"  cx="180" cy="120" r="2.2"/>
+      <circle class="ftr-star ftr-star--10" cx="130" cy="140" r="1.8"/>
+      <circle class="ftr-star ftr-star--11" cx="80"  cy="128" r="2"/>
+      <circle class="ftr-star ftr-star--12" cx="50"  cy="160" r="1.6"/>
+      <circle class="ftr-star ftr-star--13" cx="110" cy="168" r="2.4"/>
+    </svg>
+  </div>
+
+  <div class="container ftr-content">
+    <div>
+      <h3 class="ftr-brand"><span class="serif">Aurelius</span> IELTS &mdash;<br>method · discipline · result.</h3>
+      <p class="ftr-tag">Lộ trình IELTS được thiết kế cho người học nghiêm túc. Online &amp; offline · Việt Nam.</p>
+    </div>
+    <div class="ftr-meta">
+      Hotline · 0888 333 444<br>
+      Email · hello@aureliusielts.com<br>
+      Quận 1 · TP. Hồ Chí Minh<br>
+      <br>
+      © 2026 Aurelius IELTS<br>
+      All rights reserved
+    </div>
+  </div>
+
+  <div class="ftr-signature" aria-hidden="true"></div>
+</section>
+
+<a href="#form" class="sticky-cta" id="sticky-cta" aria-label="Đăng ký kiểm tra năng lực miễn phí">
+  <span class="sticky-cta__dot" aria-hidden="true"></span>
+  <span>Kiểm tra năng lực miễn phí</span>
+</a>
+
+<a href="#top" class="back-top" id="back-top" aria-label="Lên đầu trang">↑</a>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   1. Cursor heat map + JS-DIRECT orb parallax (reliable)
+   2. Scroll progress orchestrator (CSS var + scroll-driven)
+   3. Stat countup on intersection (Hero entrance)
+   4. Card 3D tilt on hover (subtle)
+   5. Card / fleck cursor proximity bloom
+   ───────────────────────────────────────────────────────────── */
+(function() {
+  'use strict';
+  var html = document.documentElement;
+  var isFine = matchMedia('(pointer:fine)').matches;
+  var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 1. Cursor heat map + JS-direct orb parallax ── */
+  var cx = 0.5, cy = 0.5, tx = 0.5, ty = 0.5;
+  var orbs = document.querySelectorAll('.orb');
+  var orbDepths = { 'orb--red': 22, 'orb--navy': 36, 'orb--gold-rim': 14 };
+
+  if (isFine) {
+    document.addEventListener('mousemove', function(e) {
+      tx = e.clientX / window.innerWidth;
+      ty = e.clientY / window.innerHeight;
+    }, { passive: true });
+  }
+
+  function cursorLoop() {
+    cx += (tx - cx) * 0.10;
+    cy += (ty - cy) * 0.10;
+    html.style.setProperty('--cursor-x', cx.toFixed(3));
+    html.style.setProperty('--cursor-y', cy.toFixed(3));
+
+    /* JS-direct orb parallax — uses translate3d, won't fight CSS animation (which only animates opacity) */
+    if (isFine && !reducedMotion) {
+      orbs.forEach(function(orb) {
+        var depth = 22;
+        for (var key in orbDepths) {
+          if (orb.classList.contains(key)) { depth = orbDepths[key]; break; }
+        }
+        var dx = (cx - 0.5) * depth;
+        var dy = (cy - 0.5) * depth;
+        orb.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0)';
+      });
+    }
+
+    requestAnimationFrame(cursorLoop);
+  }
+  cursorLoop();
+
+  /* ── 2. Scroll progress orchestrator ── */
+  function updateScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+    html.style.setProperty('--scroll-progress', p.toFixed(4));
+  }
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  window.addEventListener('resize', updateScroll, { passive: true });
+  updateScroll();
+
+  /* ── 3. Stat countup (Hero entrance, 1900ms ease-out cubic) ── */
+  function animateCountUp(el) {
+    var target = parseFloat(el.dataset.countup);
+    var suffix = el.dataset.suffix || '';
+    var isInteger = (target % 1 === 0) && target >= 10;
+    var isFloat = (target % 1 !== 0);
+    var duration = 1900;
+    var t0 = performance.now();
+    function tick(now) {
+      var p = Math.min((now - t0) / duration, 1);
+      var ease = 1 - Math.pow(1 - p, 3);
+      var v = ease * target;
+      var formatted;
+      if (isFloat) {
+        formatted = v.toFixed(1);
+      } else if (isInteger && target >= 1000) {
+        formatted = Math.round(v).toLocaleString('vi-VN').replace(/,/g, '.');
+      } else {
+        formatted = Math.round(v).toString();
+      }
+      el.textContent = formatted + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  setTimeout(function() {
+    document.querySelectorAll('[data-countup]').forEach(animateCountUp);
+  }, 700);
+
+  /* ── 4. Hero card 3D tilt on cursor hover ── */
+  if (isFine && !reducedMotion) {
+    var card = document.querySelector('.hero-card');
+    var cardWrap = document.querySelector('.hero-card-wrap');
+    if (card && cardWrap) {
+      cardWrap.addEventListener('mousemove', function(e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform =
+          'rotate(-3deg) translateY(calc(var(--scroll-progress) * -28px)) ' +
+          'rotateY(' + (px * 6).toFixed(2) + 'deg) ' +
+          'rotateX(' + (-py * 6).toFixed(2) + 'deg)';
+      });
+      cardWrap.addEventListener('mouseleave', function() {
+        card.style.transform = '';
+      });
+    }
+  }
+
+  /* ── 5. Gold flecks cursor proximity bloom ── */
+  if (isFine && !reducedMotion) {
+    var flecks = document.querySelectorAll('.bv-fleck');
+    document.addEventListener('mousemove', function(e) {
+      flecks.forEach(function(f) {
+        var r = f.getBoundingClientRect();
+        var fx = r.left + r.width / 2;
+        var fy = r.top + r.height / 2;
+        var dist = Math.hypot(e.clientX - fx, e.clientY - fy);
+        if (dist < 200) {
+          var amp = 1 - dist / 200;
+          f.style.opacity = String(0.32 + amp * 0.5);
+          f.style.filter = 'drop-shadow(0 0 ' + (4 + amp * 12) + 'px rgba(245,197,16,' + (0.18 + amp * 0.4) + '))';
+        } else {
+          f.style.opacity = '';
+          f.style.filter = '';
+        }
+      });
+    }, { passive: true });
+  }
+
+  /* ── 6. Footer constellation cursor chain reaction ── */
+  if (isFine && !reducedMotion) {
+    var stars = document.querySelectorAll('.ftr-star');
+    document.addEventListener('mousemove', function(e) {
+      stars.forEach(function(s) {
+        var r = s.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        var dist = Math.hypot(dx, dy);
+        if (dist < 160) {
+          var amp = 1 - dist / 160;
+          s.style.opacity = String(0.6 + amp * 0.4);
+        } else {
+          s.style.opacity = '';
+        }
+      });
+    }, { passive: true });
+  }
+
+  /* ── 7. Sticky CTA + back-to-top toggle ── */
+  var stickyCta = document.getElementById('sticky-cta');
+  var backTop = document.getElementById('back-top');
+  var formSection = document.getElementById('form');
+  function updateSticky() {
+    var y = window.scrollY;
+    var vh = window.innerHeight;
+    var showAfter = vh * 0.6;
+
+    var inForm = false;
+    if (formSection) {
+      var r = formSection.getBoundingClientRect();
+      inForm = (r.top < vh * 0.6 && r.bottom > vh * 0.2);
+    }
+
+    var shouldShow = y > showAfter && !inForm;
+    if (stickyCta) stickyCta.classList.toggle('is-show', shouldShow);
+    if (backTop)  backTop.classList.toggle('is-show', y > vh);
+  }
+  window.addEventListener('scroll', updateSticky, { passive: true });
+  window.addEventListener('resize', updateSticky, { passive: true });
+  updateSticky();
+
+  /* ── 8. Lead form submit handler (client-side; replace with real endpoint later) ── */
+  var leadForm = document.getElementById('lead-form');
+  if (leadForm) {
+    leadForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var data = {};
+      new FormData(leadForm).forEach(function(v, k) { data[k] = v; });
+
+      // Basic validation
+      if (!data.name || !data.phone || !data.band_target) {
+        alert('Vui lòng điền đầy đủ Họ tên, Số điện thoại và Band mục tiêu.');
+        return;
+      }
+
+      // Persist locally as fallback (real backend later)
+      try {
+        var leads = JSON.parse(localStorage.getItem('aurelius_leads') || '[]');
+        leads.push(Object.assign({ ts: new Date().toISOString() }, data));
+        localStorage.setItem('aurelius_leads', JSON.stringify(leads));
+      } catch (err) {}
+
+      // TODO: replace with fetch('/api/lead', { method:'POST', body: ... })
+      console.log('[Aurelius lead]', data);
+
+      // Show success state
+      var success = document.getElementById('lf-success');
+      if (success) success.classList.add('is-show');
+      leadForm.querySelector('button[type=submit]').disabled = true;
+      leadForm.querySelector('button[type=submit]').textContent = '✓ Đã gửi — Aurelius sẽ liên hệ trong 24h';
+      leadForm.querySelectorAll('input, select, textarea').forEach(function(el) { el.disabled = true; });
+
+      // GA event hook (uncomment when GA installed)
+      // if (window.gtag) gtag('event', 'lead_submit', { band_target: data.band_target });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
